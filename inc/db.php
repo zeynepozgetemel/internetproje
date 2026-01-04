@@ -1,18 +1,15 @@
- <?php
+<?php
 // inc/db.php
-
 $host = 'localhost';
-$dbname = 'site_yonetim_db';
-$username = 'root'; // XAMPP varsayılanı
-$password = '';     // XAMPP varsayılanı (boş)
+$dbname = 'etkinlik_db'; // BURASI ÇOK ÖNEMLİ
+$username = 'root';
+$password = '';
 
 try {
     $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $username, $password);
-    
-    // Hata modunu aktif et (Hata olursa ekranda görelim)
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    
 } catch (PDOException $e) {
-    die("Veritabanı bağlantı hatası: " . $e->getMessage());
+    // Hata varsa ekrana koca koca yazsın
+    die("Veritabanı Bağlantı Hatası: " . $e->getMessage());
 }
 ?>
